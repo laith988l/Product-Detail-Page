@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Razer Mouse</title>
+  <link rel="icon" href="RAZERS-removebg-preview.png" />
+  <meta name="description" content="A responsive single-page website with five sections and smooth navigation." />
+  <link rel="stylesheet" href="Stylesheet Razer.css" />
+ 
+</head>
+
+<body>
+<div class="bg-rects">
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+</div>
+
+
+  <header>
+    <nav class="nav">
+      <div class="brand">RAZER</div>
+      <button id="m" class="m" aria-label="Open menu" aria-expanded="false">☰</button>
+      <div id="menu" class="menu">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Color's</a>
+        <a href="#contact" >Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- <p class="back-word" aria-hidden="true">GAMING</p> -->
+
+  <!-- Hero -->
+  <main id="home" class="section">
+    <div class="hero section-inner">
+      <div>
+        <h1>RAZER BASILISK V3 PRO</h1>
+        <p class="kicker">OUR MOST INNOVATIVE GAMING MOUSE</p>
+        <p class="section-sub">Introducing the Razer Basilisk V3 Pro—our most innovative gaming mouse ever. Packed with technologies to help you unlock your maximum potential.</p>
+        <div class="cta">
+          <a class="btn primary" href="#about">Explore Razer</a>
+          <a class="btn" href="#contact">Get in Touch</a>
+        </div>
+      </div>
+      <div class="Product-img">
+        <img src="razer.png" alt="Razer Basilisk V3 Pro" loading="lazy">
+      </div>
+    </div>
+  </main>
+
+  <!-- About -->
+  <section id="about">
+    <div class="section-inner">
+      <h2 class="section-title">Ergonomic shape</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <img src="3r.png" alt="Ergonomic shape">
+          <h3>Legendary ergonomic shape</h3>
+          <p class="section-sub1">Unrivaled ergonomics and weight</p>
+          <p class="description">Millions of fans agree: the shape is ideal for different grip types with endless combinations of commands and macros.</p>
+        </div>
+        <div class="card">
+          <img src="2r.png" alt="Optical sensor">
+          <h3>RAZER™ FOCUS PRO OPTICAL SENSOR</h3>
+          <p class="section-sub1">Best-in-class precision</p>
+          <p class="description">Flawless tracking performance on a variety of surfaces, even glass, with intelligent features for more control.</p>
+        </div>
+        <div class="card">
+          <img src="1r.png" alt="Optical Switches">
+          <h3>3rd Gen Optical Mouse Switches</h3>
+          <p class="section-sub1">Unrivalled speed</p>
+          <p class="description">90 million clicks lifespan, 0.2 ms actuation, and no debounce delay for reliability and speed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="section-inner">
+      <h2 class="section-title">Available In</h2>
+      <p class="section-sub">Black / White</p>
+      <div class="grid cols-3">
+        <article class="card">
+          <img src="e1.png" alt="Razer Color Options" loading="lazy">
+        </article>
+      </div>
+    </div>
+  </section>
+
+  
+
+</div>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="section-inner">
+      <h2 class="section-title">Contact</h2>
+      <form class="card" onsubmit="event.preventDefault(); alert('Form submitted! (demo)')">
+        <label>
+          Name<br>
+          <input required type="text" name="name" placeholder="Jane Doe"
+            style="width:100%; padding:.75rem 1rem; border-radius:12px; border:1px solid rgba(148,163,184,.3); background:#0b1220; color:var(--text)">
+        </label>
+        <br>
+        <label>
+          Email<br>
+          <input required type="email" name="email" placeholder="jane@email.com"
+            style="width:100%; padding:.75rem 1rem; border-radius:12px; border:1px solid rgba(148,163,184,.3); background:#0b1220; color:var(--text)">
+        </label>
+        <br>
+        <label>
+          Message<br>
+          <textarea required name="message" rows="5" placeholder="We are here for you..."
+            style="width:100%; padding:1rem; border-radius:12px; border:1px solid rgba(148,163,184,.3); background:#0b1220; color:var(--text)"></textarea>
+        </label>
+        <br>
+        <button class="btn primary" type="submit">Send message</button>
+        <p class="soft" style="color:var(--soft)">We typically reply within 1 business day.</p>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="inner">
+      <div class="brand">RAZER</div>
+      <small>© <span id="year"></span> All rights reserved for Laith Alali</small>
+    </div>
+  </footer>
+
+  <script>
+    
+    const hamburger = document.getElementById('m');
+    const menu = document.getElementById('menu');
+    hamburger.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', String(open));
+    });
+
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+
+    const links = Array.from(menu.querySelectorAll('a'));
+    const sections = links.map(a => document.querySelector(a.getAttribute('href')));
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = '#' + entry.target.id;
+          links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === id));
+        }
+      });
+    }, { rootMargin: '-50% 0px -45% 0px', threshold: 0.01 });
+
+    sections.forEach(sec => sec && observer.observe(sec));
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
